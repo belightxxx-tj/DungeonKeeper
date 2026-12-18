@@ -27,6 +27,12 @@ if (!html.includes('<html') || !html.includes('</html>') || !html.includes('id="
   throw new Error('The embedded workspace HTML is incomplete.');
 }
 
+const controls = [...html.matchAll(/<(input|select|textarea)\b[^>]*>/gi)].map(([tag]) => tag);
+const unnamedControls = controls.filter((tag) => !/\baria-label\s*=|\baria-labelledby\s*=|\bid\s*=/i.test(tag));
+if (unnamedControls.length) {
+  throw new Error(`Found ${unnamedControls.length} form controls without an accessible name.`);
+}
+
 for (const [name, expected] of Object.entries(datasets)) {
   const match = html.match(new RegExp(`(?:const|let|var)\\s+${name}\\s*=\\s*(\\[.*?\\]);`, 's'));
   if (!match) throw new Error(`Embedded dataset ${name} was not found.`);
