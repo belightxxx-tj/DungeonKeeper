@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #10130f; }
+body { font-family: Arial, Helvetica, sans-serif; }
+.site-shell { min-height: 100svh; background: #10130f; color: #eee8d9; }
+#workspace { min-height: 100svh; }
+.skip-link {
+  position: fixed; z-index: 1000; top: 12px; left: 12px;
+  transform: translateY(-160%); border: 1px solid #b99a5a;
+  border-radius: 8px; background: #242b20; color: #f3e9d3;
+  padding: 10px 14px; text-decoration: none;
+}
+.skip-link:focus { transform: translateY(0); outline: 2px solid #dfbd73; outline-offset: 2px; }
+.workspace-shell { position: relative; min-height: 100svh; background: #10130f; }
+.workspace-frame { position: relative; z-index: 1; display: block; width: 100%; height: 100svh; min-height: 560px; border: 0; background: #10130f; }
+.workspace-loading {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; color: #eee8d9;
+  background: radial-gradient(ellipse at 70% 10%, #303322 0, transparent 40%), #10130f;
+}
+.loading-mark { color: #dfbd73; font-size: 34px; }
+.loading-title { font-family: Georgia, serif; letter-spacing: .16em; font-size: 19px; }
+.loading-copy { color: #a4aa9a; font-size: 13px; }
+.workspace-fallback, .noscript-note {
+  position: fixed; z-index: 20; inset: auto 16px 16px 16px;
+  border: 1px solid #9c814d; border-radius: 10px; background: #242b20;
+  color: #eee8d9; padding: 14px; font-size: 14px;
+}
+.workspace-fallback a { color: #e3cc98; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-height: 560px) { .workspace-frame { min-height: 100svh; } }
